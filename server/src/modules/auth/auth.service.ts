@@ -1,15 +1,24 @@
-import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import { User } from "../users/user.model";
 import { env } from "../../config/env";
 
+export const signup = async (data: any) => {
+  const exists = await User.findOne({ email: data.email });
+  if (exists) throw new Error("User already exists");
+
+  const hashed = await bcrypt.hash(data.password, 10);
+  const user = await User.create({ ...data, password: hashed });
+
+  return jwt.sign({ id: user._id }, env.JWT_SECRET, { expiresIn: "7d" });
+};
+
 export const login = async (email: string, password: string) => {
-  // HARD-CODED USER FOR NOW
-  if (email !== "admin@test.com") throw new Error("Invalid credentials");
+  const user = await User.findOne({ email });
+  if (!user) throw new Error("Invalid credentials");
 
-  const isValid = await bcrypt.compare(password, bcrypt.hashSync("admin123", 10));
-  if (!isValid) throw new Error("Invalid credentials");
+  const ok = await bcrypt.compare(password, user.password);
+  if (!ok) throw new Error("Invalid credentials");
 
-  return jwt.sign({ email, role: "ADMIN" }, env.JWT_SECRET, {
-    expiresIn: "1d"
-  });
+  return jwt.sign({ id: user._id }, env.JWT_SECRET, { expiresIn: "7d" });
 };

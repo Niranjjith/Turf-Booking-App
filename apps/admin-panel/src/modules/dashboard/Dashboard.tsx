@@ -42,4 +42,73 @@ export default function Dashboard() {
         <Typography variant="body2" color="text.secondary">
           Welcome back. Here&apos;s what&apos;s happening today.
         </Typography>
-      </B
+      </Box>
+
+      <Grid container spacing={3}>
+        {statCards.map((stat, i) => (
+          <Grid item xs={12} md={4} key={i}>
+            <Card
+              sx={{
+                position: "relative",
+                overflow: "hidden",
+                transition: "transform 0.2s, box-shadow 0.2s",
+                "&:hover": {
+                  transform: "translateY(-4px)",
+                  boxShadow: "0 12px 40px rgba(0,0,0,0.3)",
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  position: "absolute",
+                  top: -20,
+                  right: -20,
+                  width: 120,
+                  height: 120,
+                  borderRadius: "50%",
+                  background: stat.bgGlow,
+                  filter: "blur(40px)",
+                }}
+              />
+              <CardContent sx={{ position: "relative", p: 3 }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <Box>
+                    <Typography variant="body2" color="text.secondary" fontWeight={500}>
+                      {stat.title}
+                    </Typography>
+                    <Typography
+                      variant="h4"
+                      sx={{
+                        mt: 1,
+                        fontWeight: 700,
+                        fontFamily: '"JetBrains Mono", monospace',
+                      }}
+                    >
+                      {stat.value}
+                    </Typography>
+                  </Box>
+                  <Box
+                    sx={{
+                      p: 1.5,
+                      borderRadius: 2,
+                      background: stat.bgGlow,
+                      color: stat.gradient,
+                    }}
+                  >
+                    {stat.icon}
+                  </Box>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
+    </AdminLayout>
+  );
+}

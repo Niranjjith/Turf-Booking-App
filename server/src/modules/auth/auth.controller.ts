@@ -1,9 +1,12 @@
 import { Request, Response } from "express";
-import { loginSchema } from "./auth.schema";
-import { login } from "./auth.service";
+import { signup, login } from "./auth.service";
+
+export const signupController = async (req: Request, res: Response) => {
+  const token = await signup(req.body);
+  res.json({ token });
+};
 
 export const loginController = async (req: Request, res: Response) => {
-  const data = loginSchema.parse(req.body);
-  const token = await login(data.email, data.password);
+  const token = await login(req.body.email, req.body.password);
   res.json({ token });
 };

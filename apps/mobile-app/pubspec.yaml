@@ -1,0 +1,16 @@
+name: turf_booking_app
+description: Turf booking app
+publish_to: "none"
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  go_router: ^13.2.0
+  shared_preferences: ^2.2.2
+
+flutter:
+  uses-material-design: true
