@@ -1,12 +1,13 @@
 import { Box, Drawer, Toolbar, AppBar, Typography, List, ListItemButton, ListItemIcon } from "@mui/material";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Dashboard as DashboardIcon, SportsSoccer, Logout } from "@mui/icons-material";
+import { Dashboard as DashboardIcon, SportsSoccer, EventNote, Logout } from "@mui/icons-material";
 
 const drawerWidth = 260;
 
 const navItems = [
   { path: "/", label: "Dashboard", icon: <DashboardIcon /> },
   { path: "/turfs", label: "Turfs", icon: <SportsSoccer /> },
+  { path: "/bookings", label: "Bookings", icon: <EventNote /> },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./modules/auth/Login";
 import Dashboard from "./modules/dashboard/Dashboard";
 import Turfs from "./modules/turfs/Turfs";
+import Bookings from "./modules/bookings/Bookings";
 import ProtectedRoute from "./auth/ProtectedRoute";
 
 export default function App() {
@@ -24,6 +25,15 @@ export default function App() {
           element={
             <ProtectedRoute>
               <Turfs />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/bookings"
+          element={
+            <ProtectedRoute>
+              <Bookings />
             </ProtectedRoute>
           }
         />

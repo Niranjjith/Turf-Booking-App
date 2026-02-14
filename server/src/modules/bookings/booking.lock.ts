@@ -1,11 +1,20 @@
 import { Booking } from "./booking.model";
 
-export const lockSlot = async (data: any) => {
+export const lockSlot = async (data: {
+  turfId: string;
+  userId?: string;
+  userName?: string;
+  userEmail?: string;
+  userPhone?: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+}) => {
   const exists = await Booking.findOne({
     turfId: data.turfId,
     date: data.date,
     startTime: data.startTime,
-    status: { $in: ["LOCKED", "CONFIRMED"] }
+    status: { $in: ["LOCKED", "CONFIRMED"] },
   });
 
   if (exists) throw new Error("Slot already booked");
@@ -13,6 +22,6 @@ export const lockSlot = async (data: any) => {
   return Booking.create({
     ...data,
     status: "LOCKED",
-    lockExpiresAt: new Date(Date.now() + 5 * 60 * 1000)
+    lockExpiresAt: new Date(Date.now() + 15 * 60 * 1000),
   });
 };

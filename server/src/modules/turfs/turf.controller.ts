@@ -1,6 +1,13 @@
 import { Request, Response } from "express";
-import { getTurfs } from "./turf.service";
+import { getNearbyTurfs, getAllTurfs } from "./turf.service";
 
-export const getTurfsController = async (_: Request, res: Response) => {
-  res.json(await getTurfs());
+export const listTurfsController = async (_req: Request, res: Response) => {
+  const turfs = await getAllTurfs();
+  res.json(turfs);
+};
+
+export const nearbyTurfsController = async (req: Request, res: Response) => {
+  const { lat, lng } = req.query;
+  const turfs = await getNearbyTurfs(Number(lat), Number(lng));
+  res.json(turfs);
 };

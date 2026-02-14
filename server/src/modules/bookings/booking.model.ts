@@ -2,15 +2,22 @@ import { Schema, model, Types } from "mongoose";
 
 const bookingSchema = new Schema(
   {
-    turfId: Types.ObjectId,
-    date: String,
-    startTime: String,
-    endTime: String,
+    turfId: { type: Types.ObjectId, ref: "Turf", required: true },
+    userId: { type: Types.ObjectId, ref: "User" },
+    userName: String,
+    userEmail: String,
+    userPhone: String,
+    date: { type: String, required: true },
+    startTime: { type: String, required: true },
+    endTime: { type: String, required: true },
     status: {
       type: String,
-      enum: ["LOCKED", "CONFIRMED", "CANCELLED"]
+      enum: ["LOCKED", "CONFIRMED", "CANCELLED"],
+      default: "LOCKED",
     },
-    lockExpiresAt: Date
+    paymentMethod: { type: String, enum: ["CASH", "UPI", "CARD", "ONLINE"], default: "CASH" },
+    amount: Number,
+    lockExpiresAt: Date,
   },
   { timestamps: true }
 );
